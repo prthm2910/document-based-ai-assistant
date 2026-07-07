@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/E2M-Real--Time_RAG_Document_Q%26A-7C3AED?style=for-the-badge&logo=python&logoColor=white&labelColor=1E1B4B">
-    <img alt="E2M Header" src="https://img.shields.io/badge/E2M-Real--Time_RAG_Document_Q%26A-7C3AED?style=for-the-badge&logo=python&logoColor=white&labelColor=ECE9FE" width="600">
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Document_Based_AI_Assistant-Real--Time_RAG_Q%26A-7C3AED?style=for-the-badge&logo=python&logoColor=white&labelColor=1E1B4B">
+    <img alt="Document Based AI Assistant" src="https://img.shields.io/badge/Document_Based_AI_Assistant-Real--Time_RAG_Q%26A-7C3AED?style=for-the-badge&logo=python&logoColor=white&labelColor=ECE9FE" width="600">
   </picture>
 </p>
 
@@ -21,7 +21,7 @@
 
 ## Overview
 
-E2M is a **full-stack Retrieval-Augmented Generation (RAG)** application that turns uploaded PDFs into interactive Q&A documents. Ask questions in natural language -- the system retrieves relevant passages, streams an LLM-generated answer, and shows **clickable citations** that jump directly to the source.
+This is a **full-stack Retrieval-Augmented Generation (RAG)** application that turns uploaded PDFs into interactive Q&A documents. Ask questions in natural language -- the system retrieves relevant passages, streams an LLM-generated answer, and shows **clickable citations** that jump directly to the source.
 
 ```
 +-----------------------------------------------------------------------+
@@ -64,7 +64,7 @@ E2M is a **full-stack Retrieval-Augmented Generation (RAG)** application that tu
 |     (port 8000)        |  |     (port 7860)               |
 |                        |  |                               |
 |  POST /upload          |  |  Upload panel                 |
-|  GET /chat/stream      |  |  Chat with streaming          |
+|  POST /chat/stream      |  |  Chat with streaming          |
 |  GET /documents        |  |  Document sidebar             |
 |  DELETE /documents     |  |  Citation pills + highlight   |
 +------------------------+  +-------------------------------+
@@ -95,7 +95,7 @@ Contextual Prepending
 "From [title], section [heading]:"
     |
     v
-Gemini Embed (batch - 1 call)
+NVIDIA Embed (batch - 1 call)
     |
     v
 pgvector INSERT + HNSW index
@@ -111,7 +111,7 @@ pgvector INSERT + HNSW index
 User Question
     |
     v
-Gemini Embed Query
+NVIDIA Embed Query
     |
     v
 pgvector Cosine Search (top-10)
@@ -142,8 +142,7 @@ Click Pill -> Sidebar Scroll + Highlight
 | Requirement | Detail |
 |---|---|
 | **Python** | `>= 3.13` |
-| **NVIDIA NIM** | [Get API Key](https://build.nvidia.com) -- LLM inference |
-| **Google Gemini** | [Get API Key](https://aistudio.google.com/apikey) -- embeddings |
+| **NVIDIA NIM** | [Get API Key](https://build.nvidia.com) -- LLM inference + embeddings |
 | **NeonDB** | [Get Database](https://console.neon.tech) -- PostgreSQL + pgvector |
 
 ### Setup
@@ -155,7 +154,7 @@ cd e2m
 
 # 2. Configure environment
 cp .env.example .env
-# Edit .env with your 3 API keys
+# Edit .env with your API keys (NVIDIA + NeonDB)
 
 # 3. Install dependencies
 pip install -e .
@@ -200,7 +199,7 @@ Document
     v
 +--------------------------------------------------+
 | 1. MarkdownHeaderTextSplitter                     |
-|    Splits at ## section headings                  |
+|    Splits at H1, H2, H3 heading levels                  |
 |    Output: sections with heading metadata         |
 +------------------------+-------------------------+
                          |
@@ -213,7 +212,7 @@ Document
                          |
                          v
 +--------------------------------------------------+
-| 3. Contextual Prepending (Anthropic's pattern)    |
+| 3. Contextual chunk prepend    |
 |    "From [title], section [heading]:"             |
 |    -> Chunks are self-explanatory when embedded   |
 +--------------------------------------------------+
@@ -223,7 +222,7 @@ Document
 
 ```
 +----------+    +----------+    +------------+    +----------+
-|  User    |    |  Gemini  |    |  pgvector  |    |  NVIDIA  |
+|  User    |    |  NVIDIA  |    |  pgvector  |    |  NVIDIA  |
 |  Query   |--> |  Embed   |--> |  Cosine    |--> |  NIM     |
 |          |    |          |    |  Search    |    |  Stream  |
 +----------+    +----------+    +------------+    +----------+
@@ -261,8 +260,8 @@ Click -> sidebar scrollToChunk() + yellow highlight
 | Layer | Choice | Why |
 |---|---|---|
 | **Parser** | [LiteParse](https://developers.llamaindex.ai/liteparse/) | Fast local Rust parser, bounding boxes per text item for precise citations |
-| **Chunking** | LangChain `MarkdownHeaderTextSplitter` + `RecursiveCharacterTextSplitter` | Battle-tested for nested headings + malformed Markdown |
-| **Embeddings** | Google Gemini `text-embedding-002` | Free tier, 768-dim, **batch API** (single call for all chunks) |
+| **Chunking** | LangChain `MarkdownHeaderTextSplitter` + `RecursiveCharacterTextSplitter` | Reliable for nested headings + malformed Markdown |
+| **Embeddings** | NVIDIA nv-embedqa-e5-v5 | 1024-dim, batch API |
 | **Vector DB** | NeonDB + pgvector | Serverless, free tier, HNSW index for fast similarity search |
 | **LLM** | NVIDIA NIM (`meta/llama-3.1-70b-instruct`) | OpenAI-compatible, streaming, generous free credits |
 | **API** | FastAPI | Async, SSE streaming, auto-generated docs |
@@ -270,14 +269,14 @@ Click -> sidebar scrollToChunk() + yellow highlight
 
 > **Why LangChain for chunking only?**
 >
-> LangChain's splitters are battle-tested for mechanical splitting (headings, nesting, malformed Markdown). Everything else -- entity extraction, retrieval orchestration, citation mapping, streaming -- is custom code behind `abc` interfaces. Every component is **swappable** without touching the rest of the system.
+> LangChain's splitters are reliable for mechanical splitting (headings, nesting, malformed Markdown). Everything else -- entity extraction, retrieval orchestration, citation mapping, streaming -- is plain classes without abstract base classes. Every component is **swappable** without touching the rest of the system.
 
 ---
 
 ## Project Structure
 
 ```
-D:\E2M\
+.\
 +--- main.py                     # Entry point
 +--- run_api.py                  # FastAPI on :8000
 +--- run_ui.py                   # Gradio on :7860
@@ -291,16 +290,13 @@ D:\E2M\
 |   +--- domain/                 # DTOs (Pydantic models)
 |   |   +--- models.py           # Chunk, Document, Citation, QueryResult
 |   |
-|   +--- abc/                    # Interfaces (Strategy pattern)
-|   |   +--- chunker.py          # Chunker ABC
-|   |   +--- vector_store.py     # VectorStore ABC
 |   |
 |   +--- ingestion/              # Parse & Chunk
 |   |   +--- parser.py           # LiteParseParser
 |   |   +--- chunker.py          # LangChainSectionChunker
 |   |
 |   +--- embedding/              # Embeddings
-|   |   +--- gemini.py           # GeminiEmbedder
+|   |   +--- nvidia.py           # NvidiaEmbedder
 |   |
 |   +--- storage/                # Vector Storage
 |   |   +--- vector_store.py     # PGVectorStore (raw SQL)
@@ -322,10 +318,6 @@ D:\E2M\
 |   +--- frontend/               # Gradio UI
 |       +--- gradio_app.py       # Chat + Sidebar + Citations
 |
-+--- test_docs/                  # Sample documents
-+--- FLOW.md                     # Detailed sequence diagrams
-+--- PRD.txt                     # Product requirements
-+--- TODO.md                     # Implementation progress
 ```
 
 ---
@@ -334,7 +326,7 @@ D:\E2M\
 
 | Pattern | Where | Benefit |
 |---|---|---|
-| **Strategy** | `Chunker` / `VectorStore` interfaces | Swap implementations without touching consumers |
+| N/A | Interfaces removed — single-track design |
 | **Template Method** | `IngestionPipeline.run()` = parse -> chunk -> embed -> store | Consistent pipeline, swappable steps |
 | **Factory** | `pipeline/factory.py` (composition root) | Single place wiring all dependencies |
 | **DTO** | `domain/models.py` (Pydantic) | Type-safe data across all layers |
@@ -358,12 +350,12 @@ python run_ui.py        # Terminal 2: UI
 | Variable | Description |
 |---|---|
 | `NVIDIA_API_KEY` | LLM inference key |
-| `GOOGLE_API_KEY` | Embeddings key |
+| `GOOGLE_API_KEY` | (Optional) Gemini API key — currently unused |
 | `NEON_DATABASE_URL` | PostgreSQL + pgvector connection string |
 | `CHUNK_SIZE` | Token limit per chunk (default: 512) |
 | `CHUNK_OVERLAP` | Overlap between chunks (default: 48) |
 | `RETRIEVAL_TOP_K` | Chunks retrieved per query (default: 10) |
-| `EMBEDDING_DIMENSIONS` | Vector dimensions (default: 768) |
+| `EMBEDDING_DIMENSIONS` | Vector dimensions (default: 1024, fixed by model) |
 
 ---
 
