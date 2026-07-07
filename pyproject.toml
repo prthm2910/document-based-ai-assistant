@@ -1,0 +1,41 @@
+[project]
+name = "e2m"
+version = "0.1.0"
+description = "Real-time RAG document Q&A — LiteParse + LangChain chunking + Gemini + pgvector + NVIDIA NIM"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    # Parsing
+    "liteparse>=0.3.0",
+
+    # Chunking (LangChain splitters)
+    "langchain-text-splitters>=0.3.0",
+
+    # Embeddings + LLM
+    "google-generativeai>=0.8.0",
+    "langchain-google-genai>=2.0.0",
+    "langchain-openai>=0.3.0",
+
+    # Vector storage (raw SQL + pgvector)
+    "pgvector>=0.4.0",
+    "psycopg2-binary>=2.9.0",
+
+    # LangChain core (for streaming, prompts)
+    "langchain-core>=0.3.0",
+
+    # Settings
+    "pydantic-settings>=2.0.0",
+
+    # API
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "python-multipart>=0.0.12",
+    "sse-starlette>=2.0.0",
+
+    # Frontend
+    "gradio>=5.0.0",
+
+    # Utilities
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.0.0",
+]
