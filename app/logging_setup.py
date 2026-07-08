@@ -1,4 +1,4 @@
-"""Centralized logging configuration for the E2M application.
+"""Centralized logging configuration for the RAG application.
 
 Usage:
     from app.logging_setup import logger
@@ -59,26 +59,14 @@ for name in [
 ]:
     logging.getLogger(name).setLevel(_quiet)
 
-# Custom loggers for our app — these are at INFO by default
-_ingestion_log = logging.getLogger("e2m.ingestion")
-_storage_log = logging.getLogger("e2m.storage")
-_retrieval_log = logging.getLogger("e2m.retrieval")
-_generation_log = logging.getLogger("e2m.generation")
-_api_log = logging.getLogger("e2m.api")
-_pipeline_log = logging.getLogger("e2m.pipeline")
-
-_all = [_ingestion_log, _storage_log, _retrieval_log, _generation_log, _api_log, _pipeline_log]
-for l in _all:
-    l.setLevel(logging.INFO)
-
-# ── Convenience accessors ────────────────────────────────────────
+# ── Convenience accessor ────────────────────────────────────────
 
 
 def get_logger(name: str) -> logging.Logger:
-    """Get an E2M logger by short name.
+    """Get a logger by short name.
 
     Usage:
         from app.logging_setup import get_logger
         log = get_logger("ingestion")
     """
-    return logging.getLogger(f"e2m.{name}")
+    return logging.getLogger(name)
