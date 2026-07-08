@@ -150,7 +150,7 @@ Click Pill -> Sidebar Scroll + Highlight
 ```bash
 # 1. Clone & enter
 git clone <repo-url>
-cd e2m
+cd &lt;your-project-directory&gt;
 
 # 2. Configure environment
 cp .env.example .env
@@ -349,8 +349,7 @@ python run_ui.py        # Terminal 2: UI
 
 | Variable | Description |
 |---|---|
-| `NVIDIA_API_KEY` | LLM inference key |
-| `GOOGLE_API_KEY` | (Optional) Gemini API key — currently unused |
+| `NVIDIA_API_KEY` | NVIDIA NIM API key (LLM + embeddings) |
 | `NEON_DATABASE_URL` | PostgreSQL + pgvector connection string |
 | `CHUNK_SIZE` | Token limit per chunk (default: 512) |
 | `CHUNK_OVERLAP` | Overlap between chunks (default: 48) |

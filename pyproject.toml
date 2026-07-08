@@ -1,7 +1,7 @@
 [project]
-name = "e2m"
+name = "doc-qa"
 version = "0.1.0"
-description = "Real-time RAG document Q&A — LiteParse + LangChain chunking + Gemini + pgvector + NVIDIA NIM"
+description = "Real-time RAG document Q&A — LiteParse + pgvector + NVIDIA NIM"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
@@ -11,12 +11,10 @@ dependencies = [
     # Chunking (LangChain splitters)
     "langchain-text-splitters>=0.3.0",
 
-    # Embeddings + LLM
-    "google-generativeai>=0.8.0",
-    "langchain-google-genai>=2.0.0",
+    # LLM + Embeddings (NVIDIA NIM, OpenAI-compatible API)
     "langchain-openai>=0.3.0",
 
-    # Vector storage (raw SQL + pgvector)
+    # Vector storage (raw SQL + pgvector on NeonDB)
     "pgvector>=0.4.0",
     "psycopg2-binary>=2.9.0",
 
