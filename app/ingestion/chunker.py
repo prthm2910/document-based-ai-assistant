@@ -96,12 +96,12 @@ class LangChainSectionChunker:
 
     @staticmethod
     def _resolve_page(chunk_text: str, page_texts: dict[int, str]) -> int | None:
-        """Find which page a chunk belongs to by fingerprint matching."""
-        fingerprint = chunk_text.strip()[:80].strip()
-        if not fingerprint:
+        """Find which page a chunk belongs to by matching its start against page text."""
+        prefix = chunk_text.strip()[:80].strip()
+        if not prefix:
             return None
         for page_num, text in page_texts.items():
-            if fingerprint in text:
+            if prefix in text:
                 return page_num
         # Fallback: try the first line
         first_line = chunk_text.split("\n")[0].strip()
