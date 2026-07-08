@@ -4,8 +4,6 @@ Single place to configure which implementations are used. To swap a component
 (e.g. Chroma instead of PGVector), change only this file.
 """
 
-from functools import lru_cache
-
 from app.config import settings
 from app.embedding.nvidia import NvidiaEmbedder
 from app.generation.nvidia_llm import NvidiaLLMProvider
@@ -17,12 +15,10 @@ from app.retrieval.pipeline import RetrievalPipeline
 from app.storage.vector_store import PGVectorStore
 
 
-@lru_cache(maxsize=1)
 def get_parser() -> DocumentParser:
     return DocumentParser(dpi=settings.liteparse_dpi)
 
 
-@lru_cache(maxsize=1)
 def get_chunker() -> LangChainSectionChunker:
     return LangChainSectionChunker(
         chunk_size=settings.chunk_size,
@@ -30,22 +26,18 @@ def get_chunker() -> LangChainSectionChunker:
     )
 
 
-@lru_cache(maxsize=1)
 def get_embedder() -> NvidiaEmbedder:
     return NvidiaEmbedder()
 
 
-@lru_cache(maxsize=1)
 def get_store() -> PGVectorStore:
     return PGVectorStore()
 
 
-@lru_cache(maxsize=1)
 def get_llm() -> NvidiaLLMProvider:
     return NvidiaLLMProvider()
 
 
-@lru_cache(maxsize=1)
 def get_citation_mapper() -> CitationMapper:
     return CitationMapper()
 
