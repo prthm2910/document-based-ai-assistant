@@ -9,7 +9,6 @@ class Settings(BaseSettings):
 
     # API Keys
     nvidia_api_key: str = ""
-    google_api_key: str = ""
     neon_database_url: str = ""
 
     # Chunking

@@ -44,8 +44,6 @@ for name in [
     "httpx",              # HTTP request traces
     "httpcore",           # HTTP connection traces
     "urllib3",            # HTTP traces
-    "google.genai",       # Google SDK internals
-    "google.api_core",    # GCP client traces
     "grpc",               # gRPC chatter
     "gradio",             # Gradio queue + routing logs
     "langsmith",          # LangChain tracing
