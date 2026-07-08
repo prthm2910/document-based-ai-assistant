@@ -17,7 +17,8 @@ SYSTEM_PROMPT = """You are a precise document Q&A assistant. Answer ONLY using t
 Rules:
 1. If the context doesn't contain enough information to answer, say so — never make up information.
 2. Use the exact wording from the context when citing specific numbers or facts.
-3. Format your answer in clear paragraphs with proper line breaks."""
+3. When referencing information from the context, cite the source number in brackets like [1], [2], etc.
+4. Format your answer in clear paragraphs with proper line breaks."""
 
 
 class NvidiaLLMProvider:

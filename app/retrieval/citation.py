@@ -53,12 +53,13 @@ class CitationMapper:
 
     @staticmethod
     def parse_citations(answer: str, citation_map: dict[int, Citation]) -> dict[int, Citation]:
-        """Filter the citation map to only those actually used in the answer.
+        """Filter the citation map to only those actually referenced in the answer.
 
-        Useful for sending only the referenced citations to the frontend.
+        Uses word-boundary matching so [1] doesn't false-match [10] or [11].
         """
+        import re
         used: dict[int, Citation] = {}
         for cid, citation in citation_map.items():
-            if f"[{cid}]" in answer:
+            if re.search(rf"(?<!\w)\[{cid}\](?!\w)", answer):
                 used[cid] = citation
         return used
