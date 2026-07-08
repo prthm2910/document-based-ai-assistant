@@ -15,7 +15,7 @@ from app.pipeline.factory import create_ingestion_pipeline, create_retrieval_pip
 
 log = get_logger("api")
 
-app = FastAPI(title="E2M RAG API", version="0.1.0")
+app = FastAPI(title="RAG API", version="0.1.0")
 
 app.add_middleware(
     CORSMiddleware,

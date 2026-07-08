@@ -1,4 +1,4 @@
-"""Gradio frontend for the E2M RAG application.
+"""Gradio frontend for the RAG application.
 
 Layout: full-width chat panel. Document sidebar hidden in accordion.
 Citations rendered as clickable pills; clicking opens doc panel + highlights.
@@ -327,11 +327,11 @@ def on_chat(
 
 def create_app() -> gr.Blocks:
     with gr.Blocks(
-        title="E2M — Document Q&A",
+        title="Document Q&A",
     ) as app:
         gr.Markdown(
             """
-            # E2M — Document Q&A
+            # Document Q&A
             Upload a PDF or text file, then ask questions. Answers include citations you can click.
             """
         )
